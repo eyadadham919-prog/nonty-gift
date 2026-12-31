@@ -16,8 +16,6 @@
       --pink-hot: #ff4d94;
       --pink-soft: #ff85b3;
       --pink-blush: #ffd1e3;
-      --rose-gold: #f8b4c8;
-      --lavender-soft: #e9b6ff;
       --glass-bg: rgba(48, 11, 36, 0.56);
       --glass-border: rgba(255, 133, 179, 0.32);
       --text-main: #fff5f9;
@@ -40,12 +38,7 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .font-serif { font-family: 'Playfair Display', Georgia, serif; }
     .font-arabic { font-family: 'Cairo', 'Poppins', sans-serif; direction: rtl; }
-
-    ::-webkit-scrollbar { width: 6px; }
-    ::-webkit-scrollbar-track { background: #1a0714; }
-    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--pink-hot), var(--pink-soft)); border-radius: 999px; }
 
     #bgCanvas, #fwCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
     #bgCanvas { z-index: 0; }
@@ -62,30 +55,25 @@
 
     .text-glow { text-shadow: 0 0 18px rgba(255, 77, 148, 0.6), 0 0 42px rgba(255, 133, 179, 0.4); }
 
-    .reveal { opacity: 1; transform: translateY(0); transition: opacity 0.9s ease-out, transform 0.9s ease-out; }
-
     #lockScreen {
       position: fixed; inset: 0; z-index: 50;
       display: flex; align-items: center; justify-content: center; padding: 20px;
       background: radial-gradient(circle at 50% 35%, rgba(255, 77, 148, 0.25) 0%, rgba(26, 7, 20, 0.98) 68%);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
-    #lockScreen.hide { opacity: 0; transform: scale(1.04); pointer-events: none; }
+    #lockScreen.hide { opacity: 0; transform: scale(1.03); pointer-events: none; }
 
-    .lock-card { width: 100%; max-width: 410px; padding: 40px 28px 34px; text-align: center; position: relative; overflow: hidden; }
+    .lock-card { width: 100%; max-width: 410px; padding: 40px 28px 34px; text-align: center; }
     .lock-icon {
       width: 68px; height: 68px; margin: 0 auto 18px; border-radius: 50%;
       display: flex; align-items: center; justify-content: center; font-size: 30px;
       background: linear-gradient(135deg, rgba(255, 77, 148, 0.35), rgba(255, 133, 179, 0.2));
       border: 1px solid rgba(255, 209, 227, 0.45);
       box-shadow: 0 0 28px rgba(255, 77, 148, 0.45);
-      animation: softPulse 2.4s ease-in-out infinite;
     }
-    @keyframes softPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
-
     .lock-title { font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 5vw, 2.5rem); font-weight: 700; color: #fff; margin-bottom: 10px; }
     .lock-subtitle { font-size: 0.9rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 26px; }
-    .password-input-wrap { position: relative; margin-bottom: 14px; }
+    .password-input-wrap { margin-bottom: 14px; }
 
     #passwordInput {
       width: 100%; padding: 15px 18px; border-radius: 16px;
@@ -103,7 +91,7 @@
       cursor: pointer; box-shadow: 0 10px 28px rgba(255, 77, 148, 0.45);
     }
 
-    #lockError { min-height: 22px; margin-top: 12px; font-size: 0.85rem; color: #ffb3cf; opacity: 0; transition: opacity 0.3s ease; }
+    #lockError { min-height: 22px; margin-top: 12px; font-size: 0.85rem; color: #ffb3cf; opacity: 0; transition: opacity 0.25s ease; }
     #lockError.show { opacity: 1; }
 
     @keyframes shake {
@@ -115,7 +103,7 @@
     }
     .shake { animation: shake 0.45s ease-in-out; }
 
-    #mainContent { position: relative; z-index: 10; display: none; opacity: 0; transition: opacity 0.8s ease; }
+    #mainContent { position: relative; z-index: 10; display: none; opacity: 0; transition: opacity 0.6s ease; }
     #mainContent.active { display: block; opacity: 1; }
 
     section { padding: 64px 18px; }
@@ -128,8 +116,7 @@
     .hero-sub { margin-top: 20px; font-size: clamp(1rem, 2.5vw, 1.25rem); color: var(--pink-blush); font-weight: 300; }
     .hero-tap-hint { margin-top: 28px; font-size: 0.8rem; color: rgba(255, 209, 227, 0.68); background: rgba(255, 255, 255, 0.05); padding: 7px 16px; border-radius: 999px; border: 1px solid rgba(255, 133, 179, 0.22); }
 
-    .scroll-indicator { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: rgba(255, 209, 227, 0.8); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; animation: floatDown 2.2s ease-in-out infinite; }
-    @keyframes floatDown { 0%, 100% { transform: translate(-50%, 0); opacity: 0.7; } 50% { transform: translate(-50%, 10px); opacity: 1; } }
+    .scroll-indicator { position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: rgba(255, 209, 227, 0.8); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; }
 
     .sec-eyebrow { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.24em; color: var(--pink-soft); margin-bottom: 8px; text-align: center; }
     .sec-title { font-family: 'Playfair Display', serif; font-size: clamp(1.85rem, 4.5vw, 2.6rem); color: #fff; text-align: center; margin-bottom: 12px; }
@@ -206,22 +193,22 @@
   <canvas id="fwCanvas"></canvas>
 
   <div id="lockScreen">
-    <div id="lockCard" class="glass-card lock-card">
+    <form id="lockForm" class="glass-card lock-card" onsubmit="return false;">
       <div class="lock-icon">💗</div>
       <h1 class="lock-title text-glow">For My Nonty (Rawan)</h1>
       <p class="lock-subtitle">
-        Enter our special date (birthday-style hint 💗) — <strong>DD/M/YYYY</strong>
+        Enter our special date — <strong>DD/M/YYYY</strong>
         <br />
         <span class="font-arabic" style="color: #ff85b3;">اكتبي تاريخ يومنا المميز يا نونتي</span>
       </p>
 
       <div class="password-input-wrap">
-        <input id="passwordInput" type="text" inputmode="text" autocomplete="off" placeholder="DD/M/YYYY" aria-label="Enter special date password" />
+        <input id="passwordInput" type="text" autocomplete="off" placeholder="12/3/2026" aria-label="Enter special date password" />
       </div>
 
-      <button id="unlockBtn" type="button" class="unlock-btn font-arabic">افتحي المفاجأة ❤️</button>
+      <button id="unlockBtn" type="submit" class="unlock-btn font-arabic">افتحي المفاجأة ❤️</button>
       <p id="lockError" class="font-arabic">لا لا، جربي تاني يا نونتي.. يوم ما اتقابلنا! 💗</p>
-    </div>
+    </form>
   </div>
 
   <main id="mainContent">
@@ -230,16 +217,11 @@
       <h1 class="hero-title text-glow">Happy New Year 2027, <span class="accent">Nonty ✨</span></h1>
       <p class="hero-sub">To my Rawan</p>
       <div class="hero-tap-hint">Tap anywhere for pink &amp; rose-gold heart fireworks 💗</div>
-      <a href="#counter" class="scroll-indicator" aria-label="Scroll down">
-        <span>Scroll down</span>
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-        </svg>
-      </a>
+      <a href="#counter" class="scroll-indicator">Scroll down</a>
     </section>
 
     <section id="counter">
-      <div class="container reveal">
+      <div class="container">
         <div class="glass-card counter-card">
           <p class="sec-eyebrow font-arabic" style="letter-spacing: 0; font-size: 0.95rem;">مع بعض من يوم 12/3/2026</p>
           <h2 class="sec-title text-glow">Every Second With You ♡</h2>
@@ -255,7 +237,7 @@
     </section>
 
     <section id="starsGame">
-      <div class="container reveal">
+      <div class="container">
         <div class="glass-card game-card">
           <p class="sec-eyebrow">Interactive Constellation</p>
           <h2 class="sec-title text-glow">Connect Our Stars ♡</h2>
@@ -285,7 +267,7 @@
     </section>
 
     <section id="memory">
-      <div class="container photo-wrap reveal">
+      <div class="container photo-wrap">
         <p class="sec-eyebrow">Our Keepsake</p>
         <h2 class="sec-title text-glow">My Favorite Memory 💗</h2>
         <div class="polaroid">
@@ -299,7 +281,7 @@
     </section>
 
     <section id="letter">
-      <div class="container reveal">
+      <div class="container">
         <div class="glass-card letter-card">
           <p class="sec-eyebrow">From My Heart</p>
           <h2 class="sec-title text-glow">A Letter for Rawan</h2>
@@ -307,4 +289,6 @@
           <article class="letter-body">
             <p>Rawan, as the clock turns and January 1st arrives, I want to send you something far heavier than a quick "Happy New Year" text. A single line can never carry what you have meant to me, or how much my world changed the moment you became part of it. Every year brings noise, deadlines, pressure, and days that try to wear us down, yet whenever I think about what actually kept me grounded, your name is always near the top of that list.</p>
             <p>We have lived through seasons where everything felt effortless and seasons where life tested our patience in ways nobody else could see. What stayed true through all of it is the quiet loyalty between us. Not the loud kind that only shows up for cameras or celebrations, but the real kind...the kind that checks in when nobody is watching, remembers the small details, and still chooses care even after misunderstandings. Coming back together and rebuilding what matters has taught me not to take a single conversation, a single laugh, or a single ordinary evening for granted.</p>
-            <p>When I look at you, I do not just see the girl who makes ordinary days brighter. I see someone with real depth, someone who carries her own battles with grace, and someone whose presence feels like
+            <p>When I look at you, I do not just see the girl who makes ordinary days brighter. I see someone with real depth, someone who carries her own battles with grace, and someone whose presence feels like warmth in the middle of winter. You have a way of turning simple moments into memories I replay long after the day is over..a voice note, an inside joke, a look that says everything without a single word.</p>
+            <p>Entering a new year with you in my corner makes the future feel less intimidating. I know 2027 will bring its own exams, its own stress, its own growing pains, and moments where both of us will be stretched thin. My wish for you on this first day of the year isn't some fake, impossible perfection where nothing ever goes wrong. My wish is that you stay protected, that your mind finds peace when things get loud, that your efforts finally meet the results they deserve, and that you never shrink yourself to fit into smaller spaces.</p>
+            <p>I want you to walk into this year knowing your worth without needing constant proof. You deserve people who speak to you gently, who respect your boundaries, who celebrate your wins without envy, and who stand beside you when plans fall apart. And for my part, I want to keep growing into a better version of myself...more patient, more consistent, more present, and someone you can always rely on witho
